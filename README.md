@@ -1,132 +1,45 @@
-```bash
- aws account put-contact-information \
---contact-information '{ \
-"FullName":"jhon adam", \
-"PhoneNumber":"201050", \
-"AddressLine1":"egypt", \
-"City":"behara", \
-"PostalCode":"5020", \
-"CountryCode":"BE", \
-"StateOrRegion":"WA" \
-}'
-```
----------------------------------------------------------------------------------------------------------------------
-1- create IAM user
-```bash
-aws iam create-user \
---user-name ahmed \
---tags Key=Department,Value=HR Key=location,Value=egypt
-```
-### output:
+# AWS Hands-on Notes
+
+My AWS CLI cheat sheet and AWS Cloud Quest lab write-ups: IAM, EC2, S3, RDS, EFS and static website hosting.
+
+## 1. The project and the problem it solves
+
+AWS has many services and long commands that are easy to forget. This repo keeps working command examples and step-by-step lab walkthroughs with screenshots, so I (and others learning) can repeat them.
+
+## 2. Technologies and versions
+
+- AWS CLI (v2 syntax)
+- Services: IAM, EC2, S3, RDS, EFS, VPC / security groups
+- Some CLI outputs were captured against a local emulator (account ID `000000000000`), so they match real AWS output format but did not create real resources.
+
+## 3. Requirements and dependencies
+
+- An AWS account for the console labs (AWS Cloud Quest labs run in a provided sandbox)
+- AWS CLI installed and configured with `aws configure`
+
+## 4. Install and run
 
 ```bash
-{
-    "User": {
-        "Path": "/",
-        "UserName": "ahmed",
-        "UserId": "AIDAK2R13L6CIPPTND9Q",
-        "Arn": "arn:aws:iam::000000000000:user/ahmed",
-        "CreateDate": "2026-09-21T11:38:56.897430+00:00",
-        "Tags": [
-            {
-                "Key": "Department",
-                "Value": "HR"
-            },
-            {
-                "Key": "location",
-                "Value": "egypt"
-            }
-        ]
-    }
-}
-```
-----------------------------------------------------------------------------------------------------------------------
-
-5- EC2 
-- create EC2 key pair
- ```bash
- aws ec2 create-key-pair \
---keyname keyname \
---quiry 'KeyMaterial'
---output text | tee key.pam
+aws --version
+aws configure          # enter your own access key, secret and region
 ```
 
-- lanche ec2
+Then copy the commands from the notes in `README.md`. Replace the placeholders (`bucket_name`, `db_name`, key names, AMI ID) with your own values.
 
-```bash
-aws ec2 run-instances \
---image-id ami-0123456789abcdef0 \
---instance-type t2.micro \
---key-name user.pem \
---region eu-west-2
-```
------------------------------------------------------------------------------------------------------------------------
-6- s3
+## 5. Environment variables and secrets
 
-- create bucket
-```bash
-aws s3 mb s3://bucket_name
-```
-```bash
-make_bucket: bucket_name
-```
-- list s3 buckets
-```bash
-aws s3 ls
-```
-```bash
-2026-09-22 00:19:56 whoami
-```
-- upload file to s3 bucket
-```bash
-aws s3 cp file_name s3://bucket_name/file_name
-```
-```bash
-upload: ./main.txt to s3://bucket_name/file_name
-```
-- download files from s3 bucket
-```bash
-aws s3 cp  s3://whoami/main.txt main.txt
-```
-```bash
-download: s3://whoami/main.txt to ./main.txt
-```
-- delete files form s3 bucket
-```bash
-aws s3 rm  s3://whoami/main.txt
-```
-```bash
-delete: s3://whoami/main.txt
-```
-- list s3 bucket contant
-```bash
-s3 ls s3://bucket_name
-```
-```bash
-2026-09-22 00:32:41         14 main.txt
-```
-- delete all files in s3 bucket
-```bash
-aws s3 rm s3://whoami --recursive
-```
-- delete s3 bucket
-### if bucket is empty
-```bash
-aws s3 rb s3://bucket_name
-```
-### if not empty
-```bash
-aws s3 rb s3://whoami --force
-```
--------------------------------------------------------------------------------------------------------------------------
-7. Databases
+None are stored here. Do not commit access keys. Use `aws configure`, a profile, or `AWS_ACCESS_KEY_ID` / `AWS_SECRET_ACCESS_KEY` / `AWS_DEFAULT_REGION` in your own shell. The values in the examples (names, passwords, IDs) are placeholders.
 
-```bash
-aws rds create-db-instance \
---db-instance-identifier db_name \
---db-instance-class machine_type \
---master-username db_username \
---master-user-password db_password \
---engine db_type \
---allocated-storage db_storage_size
-```
+## 6. How to use it
+
+- `README.md`: CLI notes in order: contact info, IAM users, EC2 key pairs and instances, S3 (make bucket, list, upload, download, delete), and RDS.
+- `aws-cloud-quest-labs/Cloud-Computing-Essentials/`: build a static website on an S3 bucket.
+- `aws-cloud-quest-labs/file-system-in-the-cloud/`: create a security group for NFS and an EFS file system, then mount it from EC2.
+
+## 7. Screenshots / demo
+
+Each lab folder has an `images/` directory, and the screenshots are shown inline in that lab's README.
+
+## 8. Tests
+
+No automated tests. Run each command and compare with the sample output shown. Delete the resources afterwards to avoid charges.
